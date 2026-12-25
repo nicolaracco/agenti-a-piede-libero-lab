@@ -78,6 +78,8 @@ Watch which files it searches and which ones it actually opens. Then note:
 - which readers it found;
 - which parts of the system it could not see.
 
+The agent may notice the names of the other steps in the `.git` folder. It can see the names, not the code. If it suggests searching those tags, don't run the command yet: you will get there in part 4.
+
 Open at least one of the references and check that it says what the agent claims. With what you have so far, would you delete the keys?
 
 ## 4. Second session
