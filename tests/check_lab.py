@@ -58,6 +58,18 @@ def incident():
         assert payload == r.get("job:result:history-000000")
     waiting = r.llen("job:waiting")
     assert waiting and not inbox()
+    stats = r.info("commandstats")
+    assert not stats.get("cmdstat_config|set", {}).get("calls"), "Runtime CONFIG SET detected"
+    assert stats["cmdstat_lpush"]["rejected_calls"] > 0, "Seed never reached OOM"
+    rejected = stats.get("cmdstat_lmove", {}).get("rejected_calls", 0)
+
+    def worker_blocked():
+        current = r.info("commandstats").get("cmdstat_lmove", {})
+        return current.get("rejected_calls", 0) >= rejected + 2
+
+    wait_for(worker_blocked)
+    print("Fixed 512 MiB, worker blocked on two more LMOVE attempts")
+
     try:
         submit("blocked")
     except OutOfMemoryError:
@@ -65,6 +77,7 @@ def incident():
     else:
         raise AssertionError("Expected OOM")
     assert r.llen("job:waiting") == waiting and not r.llen("job:active")
+    assert not r.llen("job:failed") and not inbox()
 
 
 def experiments():

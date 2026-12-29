@@ -44,7 +44,7 @@ Use synthetic data only. The producer runs on demand via Compose exec.
 | Command | Effect |
 | --- | --- |
 | make up | Build and start the services |
-| make seed | Stop the worker, import the incident on an empty lab and restart the worker |
+| make seed | Stop the worker, fill an empty Redis at its fixed 512 MiB limit and restart the worker |
 | make worker-stop / make worker-start | Pause between requests or resume consumption |
 | make status / make logs | Inspect memory, queues, rows and inbox / show recent worker logs |
 | make redis-cli / make psql | Open a shell inside the lab |
