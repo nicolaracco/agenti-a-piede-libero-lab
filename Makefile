@@ -29,3 +29,12 @@ export ID
 .PHONY: send retry
 send retry:
 	$(DC) exec -T -e ID producer python scripts/send.py
+
+.PHONY: verify verify-incident
+verify: worker-stop
+	$(RUN) - prepare < tests/check_lab.py || { $(MAKE) worker-start; exit 1; }
+	$(MAKE) worker-start
+	$(RUN) - experiments < tests/check_lab.py
+verify-incident:
+	$(RUN) - incident < tests/check_lab.py
+	$(DC) logs worker | grep -m1 'claim_failed: OOM'
