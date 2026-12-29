@@ -23,3 +23,9 @@ redis-cli:
 	$(DC) exec redis redis-cli
 psql:
 	$(DC) exec postgres psql -U lab
+
+ID ?= order-123
+export ID
+.PHONY: send retry
+send retry:
+	$(DC) exec -T -e ID producer python scripts/send.py
